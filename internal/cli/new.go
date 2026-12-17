@@ -136,7 +136,7 @@ func (a *app) verifyLogin(cfg *sshconfig.Config, h sshconfig.Host, key keys.Key)
 
 		var probeErr *openssh.ProbeError
 		if !errors.As(err, &probeErr) || probeErr.Kind != openssh.Auth {
-			return key, fmt.Errorf("%s\nNothing was saved.", explain(err, target))
+			return key, fmt.Errorf("%s\nNothing was saved", explain(err, target))
 		}
 
 		fmt.Fprintf(a.out, "The server did not accept this key (%s).\n", probeErr.Detail)
