@@ -38,7 +38,7 @@ gofmt -l .           # must print nothing
 CI also runs [staticcheck](https://staticcheck.dev):
 
 ```sh
-go run honnef.co/go/tools/cmd/staticcheck@latest ./...
+go run honnef.co/go/tools/cmd/staticcheck@2025.1.1 ./...
 ```
 
 ### Trying it out safely
