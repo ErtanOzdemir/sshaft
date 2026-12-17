@@ -1,0 +1,66 @@
+name: Bug report
+description: Something in sshaft does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug.
+        **Never paste private keys.** Replace real hostnames, IP addresses and usernames if you prefer not to share them.
+        Security problems belong in a [private security advisory](https://github.com/ErtanOzdemir/sshaft/security/advisories/new), not here.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the full output of the command, if any.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. sshaft new
+        2. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: input
+    id: sshaft-version
+    attributes:
+      label: sshaft version
+      description: Output of `sshaft version`
+    validations:
+      required: true
+
+  - type: input
+    id: ssh-version
+    attributes:
+      label: OpenSSH version
+      description: Output of `ssh -V`
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: macOS 15.2
+    validations:
+      required: true
+
+  - type: textarea
+    id: config
+    attributes:
+      label: Relevant part of ~/.ssh/config (optional)
+      description: Only the entries involved, with private details replaced.
+      render: sshconfig

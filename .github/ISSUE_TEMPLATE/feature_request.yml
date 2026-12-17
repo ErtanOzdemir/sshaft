@@ -1,0 +1,38 @@
+name: Feature request
+description: Suggest an idea for sshaft
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the situation you are in, not only the solution.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What would you like sshaft to do? Example commands help.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+      description: For example, how you do this today with plain OpenSSH.
+
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Design principles
+      description: sshaft only accepts features that follow these principles.
+      options:
+        - label: Settings stay in ~/.ssh/config (no separate database).
+          required: true
+        - label: The work is delegated to system OpenSSH tools.
+          required: true
+        - label: Everything keeps working with plain OpenSSH if sshaft is uninstalled.
+          required: true
