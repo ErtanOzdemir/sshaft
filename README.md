@@ -16,7 +16,13 @@ working with plain `ssh`, even if you uninstall sshaft.
 
 ## Install
 
-Download the archive for your Mac (Apple Silicon: `darwin_arm64`, Intel:
+With [Homebrew](https://brew.sh):
+
+```sh
+brew install ErtanOzdemir/tap/sshaft
+```
+
+Or download the archive for your Mac (Apple Silicon: `darwin_arm64`, Intel:
 `darwin_amd64`) from the [latest release](https://github.com/ErtanOzdemir/sshaft/releases/latest),
 then:
 
