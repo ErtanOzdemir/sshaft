@@ -55,6 +55,17 @@ Note that `ssh` itself ignores `HOME` and still reads your real
 `~/.ssh/config` and `known_hosts`, so commands that run `ssh` (`new`, `test`,
 `connect`) are not fully isolated this way.
 
+### Project layout
+
+| Package              | Responsibility                                              |
+| -------------------- | ----------------------------------------------------------- |
+| `main.go`            | entry point and version                                     |
+| `internal/cli`       | the commands and their dialogs                              |
+| `internal/sshconfig` | reading and editing the managed block in `~/.ssh/config`    |
+| `internal/openssh`   | running `ssh`, `ssh -G`, `ssh-copy-id`; classifying errors  |
+| `internal/keys`      | finding key pairs and creating them with `ssh-keygen`       |
+| `internal/prompt`    | simple terminal questions                                   |
+
 ## Code style
 
 - Keep the code simple and readable. Small functions, clear names, comments
