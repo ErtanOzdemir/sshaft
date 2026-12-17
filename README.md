@@ -138,9 +138,20 @@ Found a security problem? Please report it privately, see
 
 ## Uninstall
 
-Delete the `sshaft` binary. Your connections keep working with plain `ssh`.
-If you also want to remove the entries, delete the block between the
-`# >>> sshaft managed >>>` and `# <<< sshaft managed <<<` lines.
+If you installed with Homebrew:
+
+```sh
+brew uninstall sshaft
+brew untap ErtanOzdemir/tap   # optional, removes the tap
+```
+
+Otherwise, delete the `sshaft` binary (for example `/usr/local/bin/sshaft`, or
+`$(go env GOPATH)/bin/sshaft` for `go install`).
+
+Your connections keep working with plain `ssh`. If you also want to remove the
+entries, delete the block between the `# >>> sshaft managed >>>` and
+`# <<< sshaft managed <<<` lines in `~/.ssh/config`. Your keys are never
+touched.
 
 ## Contributing
 
