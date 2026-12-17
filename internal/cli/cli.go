@@ -20,6 +20,7 @@ Usage:
   sshaft connect <alias>  connect with ssh
   sshaft test <alias>     check that the server is reachable and accepts your key
   sshaft remove <alias>   remove a saved connection (keys are kept)
+  sshaft version          print the sshaft version
 `
 
 var errCancelled = errors.New("cancelled; nothing was changed")
@@ -35,9 +36,13 @@ type app struct {
 }
 
 // Run executes the command given on the command line.
-func Run(args []string) error {
+func Run(args []string, version string) error {
 	if len(args) == 0 || args[0] == "help" || args[0] == "-h" || args[0] == "--help" {
 		fmt.Print(usage)
+		return nil
+	}
+	if len(args) == 1 && (args[0] == "version" || args[0] == "--version") {
+		fmt.Println("sshaft", version)
 		return nil
 	}
 
