@@ -53,7 +53,8 @@ func (a *app) askHost(cfg *sshconfig.Config) (sshconfig.Host, error) {
 		return nil
 	}
 
-	if h.Alias, err = a.ask.Ask("Alias (e.g. badi)", "", uniqueAlias); err != nil {
+	fmt.Fprintln(a.out, "Pick a short name for this server. You will connect with: ssh <name>")
+	if h.Alias, err = a.ask.Ask("Name (e.g. web-prod, hetzner-vps)", "", uniqueAlias); err != nil {
 		return h, err
 	}
 	if h.HostName, err = a.ask.Ask("Hostname or IP address", "", sshconfig.ValidateHostName); err != nil {
